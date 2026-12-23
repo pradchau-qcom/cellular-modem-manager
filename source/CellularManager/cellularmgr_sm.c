@@ -361,22 +361,20 @@ int CellularMgrIPReadyCBForSM( CellularIPStruct *pstIPStruct, CellularDeviceIPRe
     CcspTraceInfo(("%s - Updating Physical Status for '%s' device '%s' interface, Status[%d]\n", __FUNCTION__, gpstCellularPolicyCtrl->acDeviceName, gpstCellularPolicyCtrl->acWANIfName, gpstCellularPolicyCtrl->enDeviceOpenStatus ));
 #endif
 #if defined(WAN_MANAGER_UNIFICATION_ENABLED)
-    if (strlen(pstIPStruct->IPAddress) > 0)
+    if (ip_ready_status == DEVICE_NETWORK_IP_READY)
     {
-        pIpSource = DML_PARAM_VALUE_IPSOURCE_STATIC;
-        if (pstIPStruct->MTUSize <= 0)
+        if (strlen(pstIPStruct->IPAddress) > 0)
         {
-            pstIPStruct->MTUSize = DEFAULT_MTU_SIZE;
+            pIpSource = DML_PARAM_VALUE_IPSOURCE_STATIC;
+            if (pstIPStruct->MTUSize <= 0)
+            {
+                pstIPStruct->MTUSize = DEFAULT_MTU_SIZE;
+            }
         }
-    }
-#ifdef HYBRID_SUPPORT
-    else
-    {
-        pIpSource = DML_PARAM_VALUE_IPSOURCE_DHCP;
-    }
-#endif
-    if (pIpSource != NULL)
-    {
+        else
+        {
+            pIpSource = DML_PARAM_VALUE_IPSOURCE_DHCP;
+        }
         CellularMgrUpdateIpSource ( gpstCellularPolicyCtrl->acWANIfName, pIpSource);
     }
 #endif
