@@ -359,6 +359,7 @@ int CellularMgrIPReadyCBForSM( CellularIPStruct *pstIPStruct, CellularDeviceIPRe
 #ifdef HYBRID_SUPPORT
     CellularMgrUpdateIfname ( gpstCellularPolicyCtrl->acWANIfName, pstIPStruct->WANIFName );
     CcspTraceInfo(("%s - Updating Physical Status for '%s' device '%s' interface, Status[%d]\n", __FUNCTION__, gpstCellularPolicyCtrl->acDeviceName, gpstCellularPolicyCtrl->acWANIfName, gpstCellularPolicyCtrl->enDeviceOpenStatus ));
+#endif
 #if defined(WAN_MANAGER_UNIFICATION_ENABLED)
     if (strlen(pstIPStruct->IPAddress) > 0)
     {
@@ -368,13 +369,19 @@ int CellularMgrIPReadyCBForSM( CellularIPStruct *pstIPStruct, CellularDeviceIPRe
             pstIPStruct->MTUSize = DEFAULT_MTU_SIZE;
         }
     }
+#ifdef HYBRID_SUPPORT
     else
     {
         pIpSource = DML_PARAM_VALUE_IPSOURCE_DHCP;
     }
-    CellularMgrUpdateIpSource ( gpstCellularPolicyCtrl->acWANIfName, pIpSource);
+#endif
+    if (pIpSource != NULL)
+    {
+        CellularMgrUpdateIpSource ( gpstCellularPolicyCtrl->acWANIfName, pIpSource);
+    }
 #endif
 
+#ifdef HYBRID_SUPPORT
     if ( CellularMgrUpdatePhyStatus (gpstCellularPolicyCtrl->acWANIfName, gpstCellularPolicyCtrl->enDeviceOpenStatus) != RETURN_OK )
     {
         CcspTraceError(("%s - Failed to set Interface Phy status\n", __FUNCTION__));
