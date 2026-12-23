@@ -371,11 +371,14 @@ int CellularMgrIPReadyCBForSM( CellularIPStruct *pstIPStruct, CellularDeviceIPRe
                 pstIPStruct->MTUSize = DEFAULT_MTU_SIZE;
             }
         }
-        else
+        else if (pstIPStruct->IPType == CELLULAR_NETWORK_IP_FAMILY_IPV4)
         {
             pIpSource = DML_PARAM_VALUE_IPSOURCE_DHCP;
         }
-        CellularMgrUpdateIpSource ( gpstCellularPolicyCtrl->acWANIfName, pIpSource);
+        if (pIpSource != NULL)
+        {
+            CellularMgrUpdateIpSource ( gpstCellularPolicyCtrl->acWANIfName, pIpSource);
+        }
     }
 #endif
 
